@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>외부 강사 모집</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px dashed #d0d0d0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .file-upload-label i {
+            margin-right: 8px;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .selected-file {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 6px;
+            color: #2e7d32;
+            font-size: 0.9em;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        .message {
+            display: none;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .setup-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+
+        .setup-info strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .setup-info code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 외부 강사 모집</h1>
+            <p>우수한 강사님들의 많은 지원 바랍니다</p>
+        </div>
+
+        <div class="form-container">
+            <div class="setup-info">
+                <strong>⚠️ 설정 필요:</strong>
+                아래 스크립트의 <code>SCRIPT_URL</code>을 Google Apps Script 배포 URL로 변경해주세요.
+            </div>
+
+            <div class="message success-message" id="successMessage">
+                ✓ 신청서가 성공적으로 제출되었습니다!
+            </div>
+
+            <div class="message error-message" id="errorMessage">
+                ✗ 제출 중 오류가 발생했습니다. 다시 시도해주세요.
+            </div>
+
+            <form id="instructorForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>강사명 <span class="required">*</span></label>
+                        <input type="text" name="name" required placeholder="홍길동">
+                    </div>
+
+                    <div class="form-group">
+                        <label>소속 <span class="required">*</span></label>
+                        <input type="text" name="organization" required placeholder="○○대학교">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>직급 <span class="required">*</span></label>
+                        <input type="text" name="position" required placeholder="교수, 강사, 연구원 등">
+                    </div>
+
+                    <div class="form-group">
+                        <label>분야 <span class="required">*</span></label>
+                        <input type="text" name="field" required placeholder="인공지능, 데이터분석 등">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>경력 <span class="required">*</span></label>
+                    <textarea name="career" required placeholder="주요 경력사항을 입력해주세요.&#10;예시:&#10;- 2020-현재: ○○대학교 교수&#10;- 2018-2020: ○○연구소 선임연구원"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>경력 증빙서류 <span class="required">*</span></label>
+                    <div class="file-upload">
+                        <input type="file" name="document" id="document" required accept=".pdf,.hwp,.ppt,.pptx,.doc,.docx">
+                        <label for="document" class="file-upload-label">
+                            📎 파일 선택하기
+                        </label>
+                    </div>
+                    <div class="file-info">
+                        허용 파일: PDF, HWP, PPT, PPTX, DOC, DOCX (최대 10MB)
+                    </div>
+                    <div class="selected-file" id="selectedFile" style="display: none;"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>연락처 <span class="required">*</span></label>
+                        <input type="tel" name="phone" required placeholder="010-1234-5678">
+                    </div>
+
+                    <div class="form-group">
+                        <label>이메일 <span class="required">*</span></label>
+                        <input type="email" name="email" required placeholder="example@email.com">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">신청서 제출하기</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ 여기에 Google Apps Script 배포 URL을 입력하세요
+        const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+        const fileInput = document.getElementById('document');
+        const selectedFileDiv = document.getElementById('selectedFile');
+        const form = document.getElementById('instructorForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const fileName = this.files[0].name;
+                const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+                selectedFileDiv.textContent = `✓ 선택된 파일: ${fileName} (${fileSize}MB)`;
+                selectedFileDiv.style.display = 'block';
+            } else {
+                selectedFileDiv.style.display = 'none';
+            }
+        });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                alert('Google Apps Script URL을 먼저 설정해주세요!');
+                return;
+            }
+            
+            // 버튼 비활성화 및 로딩 표시
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span> 제출 중...';
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            try {
+                const formData = new FormData(this);
+                const file = fileInput.files[0];
+                
+                // 파일을 Base64로 인코딩
+                let fileData = null;
+                if (file) {
+                    fileData = await fileToBase64(file);
+                }
+                
+                // 데이터 준비
+                const data = {
+                    timestamp: new Date().toLocaleString('ko-KR'),
+                    name: formData.get('name'),
+                    organization: formData.get('organization'),
+                    position: formData.get('position'),
+                    field: formData.get('field'),
+                    career: formData.get('career'),
+                    phone: formData.get('phone'),
+                    email: formData.get('email'),
+                    fileName: file ? file.name : '',
+                    fileData: fileData,
+                    mimeType: file ? file.type : ''
+                };
+                
+                // Google Apps Script로 전송
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    headers: {
+                        'Content-Type': 'text/plain'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    selectedFileDiv.style.display = 'none';
+                    
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error(result.message || '제출 실패');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = `✗ 제출 중 오류가 발생했습니다: ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = '신청서 제출하기';
+            }
+        });
+        
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
+</body>
+</html>
